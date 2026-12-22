@@ -28,6 +28,21 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
 
+      # No token here can read host-runtime, so only the refusal is tested: a
+      # file that does not match the pin must stop the script and be removed.
+      - name: The SDK fetch script refuses a wrong file
+        shell: pwsh
+        run: |
+          $tag = (Select-String -Path sdk-release.txt -Pattern '^tag=v(.+)$').Matches[0].Groups[1].Value
+          $zip = "artifacts/contactci-core_${tag}_windows_x64.zip"
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          Set-Content $zip 'not the SDK'
+          $message = ''
+          try { ./tools/fetch-sdk.ps1 } catch { $message = "$_" }
+          if ($message -notmatch "doesn't match") { throw "expected a refusal, got: '$message'" }
+          if (Test-Path $zip) { throw "the wrong file was kept" }
+          Write-Host "refused: $message"
+
       # WiX Toolset v3 comes with the runner image.
       - name: Build the installer
         shell: pwsh
