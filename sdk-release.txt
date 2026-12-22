@@ -1,0 +1,5 @@
+# The Windows SDK zip this repository's releases carry, unchanged, from
+# host-runtime. tools/fetch-sdk.ps1 downloads it and refuses any other file.
+# key=value, no spaces. The hash is the zip's line in that release's SHA256SUMS.txt.
+tag=v3.1.0-rc.1
+sha256=5621e46a28ae90e382a3ede4eef880896c5dde4d542042c03390015b3b96d064
