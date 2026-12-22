@@ -13,8 +13,9 @@ stops. Writes the zip's path to the output.
 .\tools\fetch-sdk.ps1
 #>
 param(
-    [string]$PinFile = (Join-Path $PSScriptRoot '..' 'sdk-release.txt'),
-    [string]$OutDir = (Join-Path $PSScriptRoot '..' 'artifacts')
+    # Two-argument Join-Path, so that Windows PowerShell 5.1 runs it too.
+    [string]$PinFile = (Join-Path (Join-Path $PSScriptRoot '..') 'sdk-release.txt'),
+    [string]$OutDir = (Join-Path (Join-Path $PSScriptRoot '..') 'artifacts')
 )
 
 $ErrorActionPreference = 'Stop'

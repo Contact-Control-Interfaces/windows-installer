@@ -124,7 +124,7 @@ A release is built and signed by hand, because signing needs the company's code 
    signtool sign <certificate options> ContactCiInstaller.exe
    ```
 
-4. Run `tools\fetch-sdk.ps1`, with a `gh` login that can read `host-runtime`. It prints the path of the SDK zip, downloaded and checked against the pin.
+4. Return to the repository root with `cd ..\..\..`, then run `.\tools\fetch-sdk.ps1`, with a `gh` login that can read `host-runtime`. It prints the path of the SDK zip, downloaded and checked against the pin.
 5. Tag the commit `vX.Y.Z`, create the GitHub release for that tag, and attach the signed `ContactCiInstaller.exe` and, beside it, the SDK zip unchanged. In the release notes, name the Service, Manager and SDK versions. The installer and the SDK keep separate versions.
 
 Tags and versions are permanent: a broken release is fixed by the next patch version.
