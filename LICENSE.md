@@ -20,6 +20,14 @@ terms:
 | The WiX Toolset bootstrapper engine, which is the installer's own executable | Microsoft Reciprocal License (MS-RL) |
 | Qt, inside the Manager | GNU LGPL v3 |
 
+## The SDK
+
+The SDK zip attached to this repository's releases
+(`contactci-core_<version>_windows_x64.zip`) is proprietary software,
+distributed under the Contact CI SDK End User License Agreement. Its text is in
+the zip, as `EULA.md`, with the notices for the third-party software the
+library carries, as `THIRD-PARTY-NOTICES.md`.
+
 ## This repository
 
 The installer project, scripts and workflow in this repository are provided so
